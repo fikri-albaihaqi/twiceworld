@@ -46,7 +46,7 @@ const Page = (
           <div className="mx-16">
             <Link
               href={`/admin/discography/edit/${params.id}`}
-              className="absolute top-24 right-16 bg-primary-pink p-2 rounded text-white"
+              className="absolute top-24 right-16 bg-primary-pink p-2 rounded-sm text-white"
             >
               Edit Discography
             </Link>
@@ -78,7 +78,7 @@ const Page = (
                 <span></span>
               }
             </ol>
-            <Link href="/admin/song/add" className="bg-primary-pink p-2 rounded text-white">
+            <Link href="/admin/song/add" className="bg-primary-pink p-2 rounded-sm text-white">
               Add Track
             </Link>
           </div>

@@ -46,7 +46,7 @@ const Page = () => {
     <main>
       <div className="min-h-screen mx-4">
         <Link href="/admin/discography/add">
-          <button type="button" className="bg-primary-pink p-2 rounded text-white mt-8">
+          <button type="button" className="bg-primary-pink p-2 rounded-sm text-white mt-8">
             Add Discography
             <FontAwesomeIcon icon={faPlus} size="1x" style={{ color: "#ffff" }} className="ml-2" />
           </button>

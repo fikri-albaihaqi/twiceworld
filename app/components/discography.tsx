@@ -28,7 +28,7 @@ const Discography = ({ album, admin }: { album: DiscographyType; admin: boolean 
           </p>
         </div>
         <div
-          className="absolute z-10 bg-white w-full h-full group-hover:blur-sm transition-all duration-250 ease-in-out
+          className="absolute z-10 bg-white w-full h-full group-hover:blur-xs transition-all duration-250 ease-in-out
                   opacity-0 group-hover:opacity-20"
         ></div>
       </div>
@@ -36,7 +36,7 @@ const Discography = ({ album, admin }: { album: DiscographyType; admin: boolean 
         src={album.image}
         alt={album.name}
         fill={true}
-        className="group-hover:blur-sm transition-all duration-250 ease-in-out"
+        className="group-hover:blur-xs transition-all duration-250 ease-in-out"
       />
     </Link>
   );
