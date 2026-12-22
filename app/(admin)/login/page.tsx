@@ -69,7 +69,7 @@ const Page = () => {
         </Form>
         <Link
           href="/register"
-          className="w-[75%] px-4 py-2 rounded-md border-gray-400 border-[1px] text-center"
+          className="w-[75%] px-4 py-2 rounded-md border-gray-400 border text-center"
         >
           Create Account
         </Link>

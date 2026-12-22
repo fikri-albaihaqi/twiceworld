@@ -98,7 +98,7 @@ export default function Page() {
       </header>
 
       <section className="flex flex-col md:flex-row items-center xl:h-screen mx-16">
-        <div className="relative w-[100vw] h-[300px] md:w-[45vw] md:h-[40vh] lg:h-[50vh] xl:h-[70vh] flex justify-center">
+        <div className="relative w-screen h-[300px] md:w-[45vw] md:h-[40vh] lg:h-[50vh] xl:h-[70vh] flex justify-center">
           <Image
             src="/twice-group-1.webp"
             alt="Twice Group Photo From 'I Got You' Set"

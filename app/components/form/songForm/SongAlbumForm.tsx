@@ -126,7 +126,7 @@ const SongAlbumForm = ({
         <Form.Item>
           <button
             onClick={handleAddSongAlbumPosition}
-            className="w-max self-end bg-primary-pink text-white p-2 mt-2 rounded"
+            className="w-max self-end bg-primary-pink text-white p-2 mt-2 rounded-sm"
             type="button"
           >
             Add
@@ -142,7 +142,7 @@ const SongAlbumForm = ({
               Position: {item.position}
             </div>
             <button
-              className="w-max self-end bg-red-500 text-white p-2 ml-2 rounded"
+              className="w-max self-end bg-red-500 text-white p-2 ml-2 rounded-sm"
               onClick={() => handleRemoveSongAlbum(index)}
               type="button"
             >

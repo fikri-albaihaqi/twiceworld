@@ -54,7 +54,7 @@ const Page = () => {
     <main>
       <div className="min-h-screen mx-16">
         <Link href="/admin/history/add">
-          <button type="button" className="bg-primary-pink p-2 rounded text-white mt-8">
+          <button type="button" className="bg-primary-pink p-2 rounded-sm text-white mt-8">
             Add History
             <FontAwesomeIcon icon={faPlus} size="1x" style={{ color: "#ffff" }} className="ml-2" />
           </button>
@@ -78,10 +78,10 @@ const Page = () => {
                     {history.description}
                   </td>
                   <td>
-                    <Link href={`/admin/history/edit/${history.id}`} className="bg-primary-pink mx-px p-2 rounded text-white">
+                    <Link href={`/admin/history/edit/${history.id}`} className="bg-primary-pink mx-px p-2 rounded-sm text-white">
                       <button>Edit</button>
                     </Link>
-                    <button onClick={() => deleteHistory(history.id)} className="bg-red-700 mx-px p-2 rounded text-white">Delete</button>
+                    <button onClick={() => deleteHistory(history.id)} className="bg-red-700 mx-px p-2 rounded-sm text-white">Delete</button>
                   </td>
                 </tr>
               )}

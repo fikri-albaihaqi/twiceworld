@@ -28,7 +28,7 @@ export default function Page() {
               className="absolute right-0 w-[80px] md:w-[120px]"
             />
             <Image src="/dahyun-kid.png" alt="A childhood photo of Dahyun" width={240} height={0} 
-              className="absolute -z-10 -left-28 md:left-[95%] lg:left-0 md:top-16 lg:top-56 lg:mt-8 -rotate-[18deg] lg:rotate-0"
+              className="absolute -z-10 -left-28 md:left-[95%] lg:left-0 md:top-16 lg:top-56 lg:mt-8 rotate-[-18deg] lg:rotate-0"
             />
             <div className="absolute top-56 md:top-80 lg:top-16 -right-20 lg:-right-72 -rotate-6 uppercase">
               <Image src="/receipt-bg.png" alt="Twice member song credits" width={240} height={0} />

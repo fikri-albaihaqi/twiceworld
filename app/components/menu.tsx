@@ -45,16 +45,16 @@ export default function Menu() {
 
       <div
         className={`fixed overflow-hidden items-center z-30 h-screen right-0 
-          bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] bg-white ${show ? styles.show : styles.hide}`}
+          bg-[radial-gradient(ellipse_at_right,var(--tw-gradient-stops))] bg-white ${show ? styles.show : styles.hide}`}
       >
         <Image src="/mail.png" alt="Mail Sticker" width={128} height={0}
-          className="absolute left-16 top-20 -rotate-[20deg]"
+          className="absolute left-16 top-20 rotate-[-20deg]"
         />
         <Image src="/smiley-1.png" alt="Mail Sticker" width={64} height={0}
           className="absolute right-8 mb-24"
         />
         <Image src="/candy.png" alt="Mail Sticker" width={64} height={0}
-          className="absolute left-16 bottom-24 rotate-[20deg]"
+          className="absolute left-16 bottom-24 rotate-20"
         />
         <Image src="/sky-2.png" alt="Mail Sticker" width={320} height={0}
           className="absolute right-0 bottom-0"
