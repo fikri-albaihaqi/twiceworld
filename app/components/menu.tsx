@@ -33,9 +33,9 @@ export default function Menu() {
           className={`${show ? 'fixed right-8 top-10' : 'relative'} group stroke-white cursor-pointer`}
         >
           <span
-            className={`w-[48px] h-[24px] bg-none relative inline-flex text-white 
-              before:content-[''] before:w-full before:h-[4px] before:absolute
-              after:content-[''] after:right-0 after:h-[4px] after:absolute 
+            className={`w-12 h-6 bg-none relative inline-flex text-white 
+              before:content-[''] before:w-full before:h-1 before:absolute
+              after:content-[''] after:right-0 after:h-1 after:absolute 
               group-hover:after:w-full after:transition-all
               ${show ? 'before:bg-white after:bg-white before:rotate-45 after:-rotate-45 after:top-0 after:bottom-auto after:w-full'
                 : 'before:bg-white before:rotate-0 after:bg-white after:rotate-0 after:top-auto after:bottom-0 after:w-[72%]'}`}
