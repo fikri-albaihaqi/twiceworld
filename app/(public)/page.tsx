@@ -79,26 +79,11 @@ export default function Page() {
   }, [])
 
   return (
-    <main className="">
-      <header className="relative -z-10 h-[560px] md:h-[440px] lg:h-[640px] xl:h-[900px] 2xl:h-[1280px]">
-        <Image
-          src="/header.webp"
-          alt="Header Image with twice members in it"
-          fill={true}
-          className="hidden md:block -z-10 object-contain object-top"
-          loading='eager'
-        />
-        <Image
-          src="/header-mobile.webp"
-          alt="Header Image with twice members in it"
-          fill={true}
-          className="absolute md:hidden -z-10 object-contain object-top"
-          loading='eager'
-        />
-      </header>
+    <main className="flex flex-col gap-16">
+      <section className="min-h-[60vh] xl:min-h-[105vh] bg-no-repeat bg-cover bg-center bg-[url(/header-mobile.webp)] md:bg-[url(/header.webp)]"></section>
 
       <section className="flex flex-col md:flex-row items-center xl:h-screen mx-16">
-        <div className="relative w-screen h-[300px] md:w-[45vw] md:h-[40vh] lg:h-[50vh] xl:h-[70vh] flex justify-center">
+        <div className="relative w-screen h-75 md:w-[45vw] md:h-[40vh] lg:h-[50vh] xl:h-[70vh] flex justify-center">
           <Image
             src="/twice-group-1.webp"
             alt="Twice Group Photo From 'I Got You' Set"
@@ -127,8 +112,8 @@ export default function Page() {
           <Link
             href="/history"
             className="absolute no-underline font-semibold
-              before:bg-primary-pink before:content-[''] before:w-full before:absolute before:bottom-[3px]
-              before:h-[4px] before:left-0 before:block before:transition-all before:-z-10 hover:before:h-[80%]"
+              before:bg-primary-pink before:content-[''] before:w-full before:absolute before:bottom-0.75
+              before:h-1 before:left-0 before:block before:transition-all before:-z-10 hover:before:h-[80%]"
           >
             Read TWICE History
           </Link>
@@ -142,7 +127,7 @@ export default function Page() {
             alt="Background for Title Text"
             width={0}
             height={0}
-            className="absolute w-[280px] md:w-[360px]"
+            className="absolute w-70 md:w-90"
           />
           <h1
             className={`absolute text-2xl md:text-4xl text-alternate-black text-center ${bungee.className}`}
@@ -192,6 +177,7 @@ export default function Page() {
                   alt={member.name}
                   width={500}
                   height={0}
+                  loading="eager"
                 />
               </Link>
             ) : (
@@ -201,6 +187,7 @@ export default function Page() {
                   alt={member.name}
                   width={500}
                   height={0}
+                  loading="eager"
                   className="mt-24 md:mt-48"
                 />
               </Link>
@@ -228,8 +215,8 @@ export default function Page() {
         <Link
           href="/discography"
           className="absolute no-underline bottom-0 mt-16 font-semibold
-              before:bg-primary-pink before:content-[''] before:w-full before:absolute before:bottom-[3px]
-              before:h-[4px] before:left-0 before:block before:transition-all before:-z-10 hover:before:h-[80%]"
+              before:bg-primary-pink before:content-[''] before:w-full before:absolute before:bottom-0.75
+              before:h-1 before:left-0 before:block before:transition-all before:-z-10 hover:before:h-[80%]"
         >
           See All TWICE Discography
         </Link>
