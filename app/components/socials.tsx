@@ -1,51 +1,132 @@
-import {
-  faFacebookF,
-  faInstagram,
-  faTiktok,
-  faXTwitter,
-  faYoutube,
-} from '@fortawesome/free-brands-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-
-const Socials = ({ vertical }: { vertical: boolean }) => {
-  return vertical ? (
-    <ul
-      className="relative flex flex-col justify-center items-center mx-4 w-25 before:content-[''] before:absolute 
-        before:bg-white before:w-0.5 before:h-37.5 before:left-0"
+const Socials = ({ vertical, dark }: { vertical: boolean; dark: boolean }) => {
+  const instagram = (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      {/* <a href="https://www.instagram.com/twicetagram/" target="_blank" className="my-0.5">
-          <FontAwesomeIcon icon={faInstagram} size="lg" style={{ color: "#ffff" }} />
-        </a>
-        <a href="https://twitter.com/JYPETWICE" target="_blank" className="my-0.5">
-          <FontAwesomeIcon icon={faXTwitter} size="lg" style={{ color: "#ffff" }} />
-        </a>
-        <a href="https://www.facebook.com/JYPETWICE" target="_blank" className="my-0.5">
-          <FontAwesomeIcon icon={faFacebookF} size="lg" style={{ color: "#ffff" }} />
-        </a>
-        <a href="https://www.youtube.com/@TWICE" target="_blank" className="my-0.5">
-          <FontAwesomeIcon icon={faYoutube} size="lg" style={{ color: "#ffff" }} />
-        </a>
-        <a href="https://www.tiktok.com/@twice_tiktok_official" target="_blank" className="my-0.5">
-          <FontAwesomeIcon icon={faTiktok} size="lg" style={{ color: "#ffff" }} />
-        </a> */}
-    </ul>
-  ) : (
-    <ul className="flex absolute top-8">
-      {/* <a href="https://www.instagram.com/twicetagram/" target="_blank" className="mx-2">
-          <FontAwesomeIcon icon={faInstagram} size="lg" style={{ color: "#3D3C3A" }} />
-        </a>
-        <a href="https://twitter.com/JYPETWICE" target="_blank" className="mx-2">
-          <FontAwesomeIcon icon={faXTwitter} size="lg" style={{ color: "#3D3C3A" }} />
-        </a>
-        <a href="https://www.facebook.com/JYPETWICE" target="_blank" className="mx-2">
-          <FontAwesomeIcon icon={faFacebookF} size="lg" style={{ color: "#3D3C3A" }} />
-        </a>
-        <a href="https://www.youtube.com/@TWICE" target="_blank" className="mx-2">
-          <FontAwesomeIcon icon={faYoutube} size="lg" style={{ color: "#3D3C3A" }} />
-        </a>
-        <a href="https://www.tiktok.com/@twice_tiktok_official" target="_blank" className="mx-2">
-          <FontAwesomeIcon icon={faTiktok} size="lg" style={{ color: "#3D3C3A" }} />
-        </a> */}
+      <path
+        d="M5 1C3.93913 1 2.92172 1.42143 2.17157 2.17157C1.42143 2.92172 1 3.93913 1 5V19C1 20.0609 1.42143 21.0783 2.17157 21.8284C2.92172 22.5786 3.93913 23 5 23H19C20.0609 23 21.0783 22.5786 21.8284 21.8284C22.5786 21.0783 23 20.0609 23 19V5C23 3.93913 22.5786 2.92172 21.8284 2.17157C21.0783 1.42143 20.0609 1 19 1H5ZM4.5 9C4.5 7.80653 4.97411 6.66193 5.81802 5.81802C6.66193 4.97411 7.80653 4.5 9 4.5H15C16.1935 4.5 17.3381 4.97411 18.182 5.81802C19.0259 6.66193 19.5 7.80653 19.5 9V15C19.5 16.1935 19.0259 17.3381 18.182 18.182C17.3381 19.0259 16.1935 19.5 15 19.5H9C7.80653 19.5 6.66193 19.0259 5.81802 18.182C4.97411 17.3381 4.5 16.1935 4.5 15V9ZM9 5.5C8.07174 5.5 7.1815 5.86875 6.52513 6.52513C5.86875 7.1815 5.5 8.07174 5.5 9V15C5.5 15.9283 5.86875 16.8185 6.52513 17.4749C7.1815 18.1313 8.07174 18.5 9 18.5H15C15.9283 18.5 16.8185 18.1313 17.4749 17.4749C18.1313 16.8185 18.5 15.9283 18.5 15V9C18.5 8.07174 18.1313 7.1815 17.4749 6.52513C16.8185 5.86875 15.9283 5.5 15 5.5H9ZM17 8.167C17 8.38806 16.9122 8.60006 16.7559 8.75637C16.5996 8.91268 16.3876 9.0005 16.1665 9.0005C15.9454 9.0005 15.7334 8.91268 15.5771 8.75637C15.4208 8.60006 15.333 8.38806 15.333 8.167C15.333 7.94594 15.4208 7.73394 15.5771 7.57763C15.7334 7.42132 15.9454 7.3335 16.1665 7.3335C16.3876 7.3335 16.5996 7.42132 16.7559 7.57763C16.9122 7.73394 17 7.94594 17 8.167ZM8.167 12C8.167 10.9834 8.57083 10.0085 9.28966 9.28966C10.0085 8.57083 10.9834 8.167 12 8.167C13.0166 8.167 13.9915 8.57083 14.7103 9.28966C15.4292 10.0085 15.833 10.9834 15.833 12C15.833 13.0166 15.4292 13.9915 14.7103 14.7103C13.9915 15.4292 13.0166 15.833 12 15.833C10.9834 15.833 10.0085 15.4292 9.28966 14.7103C8.57083 13.9915 8.167 13.0166 8.167 12ZM12 9.167C11.2486 9.167 10.5281 9.46548 9.99677 9.99677C9.46548 10.5281 9.167 11.2486 9.167 12C9.167 12.7514 9.46548 13.4719 9.99677 14.0032C10.5281 14.5345 11.2486 14.833 12 14.833C12.7514 14.833 13.4719 14.5345 14.0032 14.0032C14.5345 13.4719 14.833 12.7514 14.833 12C14.833 11.2486 14.5345 10.5281 14.0032 9.99677C13.4719 9.46548 12.7514 9.167 12 9.167Z"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        fill={dark ? 'black' : 'white'}
+      />
+    </svg>
+  )
+
+  const twitter = (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 1C2.79086 1 1 2.79086 1 5V19C1 21.2091 2.79086 23 5 23H19C21.2091 23 23 21.2091 23 19V5C23 2.79086 21.2091 1 19 1H5ZM4.66571 4.5C4.49035 4.56527 4.34239 4.69509 4.25603 4.8683C4.12914 5.1228 4.15711 5.42719 4.32826 5.65431L9.94244 13.1046L4.02653 19.4486C4.01102 19.4653 3.99642 19.4824 3.98271 19.5H6.02962L10.8591 14.321L14.5724 19.2488C14.6595 19.3643 14.7767 19.4506 14.9088 19.5H19.3311C19.5059 19.4346 19.6535 19.305 19.7396 19.1321C19.8665 18.8776 19.8386 18.5732 19.6674 18.3461L14.0532 10.8958L20.0173 4.5H17.9663L13.1365 9.67932L9.4232 4.75158C9.33591 4.63575 9.21824 4.54931 9.0857 4.5H4.66571ZM15.5454 18.0475L6.4315 5.95294H8.45028L17.5642 18.0475H15.5454Z"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        fill={dark ? 'black' : 'white'}
+      />
+    </svg>
+  )
+
+  const facebook = (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 1C3.93913 1 2.92172 1.42143 2.17157 2.17157C1.42143 2.92172 1 3.93913 1 5V19C1 20.0609 1.42143 21.0783 2.17157 21.8284C2.92172 22.5786 3.93913 23 5 23H19C20.0609 23 21.0783 22.5786 21.8284 21.8284C22.5786 21.0783 23 20.0609 23 19V5C23 3.93913 22.5786 2.92172 21.8284 2.17157C21.0783 1.42143 20.0609 1 19 1H5ZM9.682 7.273C9.682 6.40512 10.0267 5.57277 10.6403 4.95899C11.2539 4.34522 12.0861 4.00027 12.954 4H15.864C16.064 4 16.227 4.163 16.227 4.364V7.273C16.227 7.473 16.064 7.636 15.864 7.636H14.409C14.2658 7.636 14.124 7.66423 13.9916 7.71907C13.8593 7.77391 13.7391 7.85429 13.6379 7.95561C13.5367 8.05693 13.4564 8.17721 13.4017 8.30957C13.347 8.44193 13.3189 8.58378 13.319 8.727V9.818H15.864C15.9192 9.81818 15.9736 9.83091 16.0232 9.85523C16.0727 9.87954 16.1161 9.9148 16.15 9.95835C16.1839 10.0019 16.2075 10.0526 16.2189 10.1066C16.2303 10.1606 16.2293 10.2164 16.216 10.27L15.489 13.18C15.4691 13.2585 15.4236 13.3281 15.3597 13.3778C15.2957 13.4274 15.217 13.4542 15.136 13.454H13.318V19.636C13.318 19.7325 13.2796 19.8251 13.2114 19.8934C13.1431 19.9617 13.0505 20 12.954 20H10.045C9.94864 19.9997 9.85631 19.9613 9.78826 19.893C9.72021 19.8248 9.682 19.7324 9.682 19.636V13.455H7.864C7.76746 13.455 7.67488 13.4166 7.60661 13.3484C7.53835 13.2801 7.5 13.1875 7.5 13.091V10.181C7.5 9.981 7.663 9.818 7.864 9.818H9.682V7.273Z"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        fill={dark ? 'black' : 'white'}
+      />
+    </svg>
+  )
+
+  const youtube = (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 1C3.93913 1 2.92172 1.42143 2.17157 2.17157C1.42143 2.92172 1 3.93913 1 5V19C1 20.0609 1.42143 21.0783 2.17157 21.8284C2.92172 22.5786 3.93913 23 5 23H19C20.0609 23 21.0783 22.5786 21.8284 21.8284C22.5786 21.0783 23 20.0609 23 19V5C23 3.93913 22.5786 2.92172 21.8284 2.17157C21.0783 1.42143 20.0609 1 19 1H5ZM4.5 12C4.5 10.926 4.55 9.913 4.617 9.063C4.6597 8.45137 4.92211 7.87581 5.35583 7.44246C5.78955 7.0091 6.36534 6.74718 6.977 6.705C8.64893 6.5926 10.3243 6.53923 12 6.545C14.157 6.545 15.812 6.619 17.023 6.705C17.6347 6.74718 18.2104 7.0091 18.6442 7.44246C19.0779 7.87581 19.3403 8.45137 19.383 9.063C19.449 9.913 19.5 10.926 19.5 12C19.5 13.113 19.446 14.16 19.376 15.028C19.276 16.267 18.332 17.213 17.114 17.298C15.4116 17.4086 13.706 17.4609 12 17.455C9.822 17.455 8.11 17.383 6.886 17.298C5.668 17.213 4.724 16.267 4.624 15.028C4.54267 14.0207 4.5013 13.0106 4.5 12ZM10.136 9.455L14.386 12L10.136 14.546V9.454V9.455Z"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        fill={dark ? 'black' : 'white'}
+      />
+    </svg>
+  )
+
+  const tiktok = (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 1C3.93913 1 2.92172 1.42143 2.17157 2.17157C1.42143 2.92172 1 3.93913 1 5V19C1 20.0609 1.42143 21.0783 2.17157 21.8284C2.92172 22.5786 3.93913 23 5 23H19C20.0609 23 21.0783 22.5786 21.8284 21.8284C22.5786 21.0783 23 20.0609 23 19V5C23 3.93913 22.5786 2.92172 21.8284 2.17157C21.0783 1.42143 20.0609 1 19 1H5ZM12.34 4.5H14.727C14.727 6.1 16.079 7.91 18.137 7.91V10.296C16.72 10.198 15.509 9.966 14.727 9.273V15.409C14.727 17.114 13.379 19.5 10.296 19.5C6.53 19.5 5.864 16.09 5.864 15.068C5.864 14.046 6.464 10.636 10.636 10.636V13.023C9.545 12.792 8.25 13.704 8.25 15.068C8.25 16.773 9.273 17.114 10.296 17.114C11.318 17.114 12.341 16.091 12.341 15.068V4.5H12.34Z"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        fill={dark ? 'black' : 'white'}
+      />
+    </svg>
+  )
+
+  return (
+    <ul
+      className={`flex ${
+        vertical
+          ? "relative flex-col gap-2 mx-8 px-8 before:content-[''] before:absolute before:bg-white before:w-0.5 before:h-37.5 before:left-0"
+          : 'absolute top-8 flex-row gap-4'
+      } justify-center items-center`}
+    >
+      <a
+        href="https://www.instagram.com/twicetagram/"
+        target="_blank"
+        className="my-0.5 hover:-translate-y-1 transition-all"
+      >
+        {instagram}
+      </a>
+      <a
+        href="https://twitter.com/JYPETWICE"
+        target="_blank"
+        className="my-0.5 hover:-translate-y-1 transition-all"
+      >
+        {twitter}
+      </a>
+      <a
+        href="https://www.facebook.com/JYPETWICE"
+        target="_blank"
+        className="my-0.5 hover:-translate-y-1 transition-all"
+      >
+        {facebook}
+      </a>
+      <a
+        href="https://www.youtube.com/@TWICE"
+        target="_blank"
+        className="my-0.5 hover:-translate-y-1 transition-all"
+      >
+        {youtube}
+      </a>
+      <a
+        href="https://www.tiktok.com/@twice_tiktok_official"
+        target="_blank"
+        className="my-0.5 hover:-translate-y-1 transition-all"
+      >
+        {tiktok}
+      </a>
     </ul>
   )
 }
