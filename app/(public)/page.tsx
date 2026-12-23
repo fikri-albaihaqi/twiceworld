@@ -177,6 +177,7 @@ export default function Page() {
                   alt={member.name}
                   width={500}
                   height={0}
+                  loading="eager"
                 />
               </Link>
             ) : (
@@ -186,6 +187,7 @@ export default function Page() {
                   alt={member.name}
                   width={500}
                   height={0}
+                  loading="eager"
                   className="mt-24 md:mt-48"
                 />
               </Link>
