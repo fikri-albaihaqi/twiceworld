@@ -79,23 +79,8 @@ export default function Page() {
   }, [])
 
   return (
-    <main className="">
-      <header className="relative -z-10 h-[560px] md:h-[440px] lg:h-[640px] xl:h-[900px] 2xl:h-[1280px]">
-        <Image
-          src="/header.webp"
-          alt="Header Image with twice members in it"
-          fill={true}
-          className="hidden md:block -z-10 object-contain object-top"
-          loading='eager'
-        />
-        <Image
-          src="/header-mobile.webp"
-          alt="Header Image with twice members in it"
-          fill={true}
-          className="absolute md:hidden -z-10 object-contain object-top"
-          loading='eager'
-        />
-      </header>
+    <main className="flex flex-col gap-16">
+      <section className="min-h-[60vh] xl:min-h-[105vh] bg-no-repeat bg-cover bg-center bg-[url(/header-mobile.webp)] md:bg-[url(/header.webp)]"></section>
 
       <section className="flex flex-col md:flex-row items-center xl:h-screen mx-16">
         <div className="relative w-screen h-[300px] md:w-[45vw] md:h-[40vh] lg:h-[50vh] xl:h-[70vh] flex justify-center">
