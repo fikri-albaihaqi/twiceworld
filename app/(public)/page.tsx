@@ -146,6 +146,7 @@ export default function Page() {
           width={1200}
           height={0}
           className="hidden 2xl:block absolute -z-10"
+          loading="eager"
         />
         <Image
           src="/red-string.svg"
@@ -153,6 +154,7 @@ export default function Page() {
           width={800}
           height={0}
           className="hidden lg:block 2xl:hidden absolute -z-10"
+          loading="eager"
         />
         <Image
           src="/red-string-md.svg"
@@ -160,6 +162,7 @@ export default function Page() {
           width={600}
           height={0}
           className="hidden md:block lg:hidden absolute -z-10"
+          loading="eager"
         />
         <Image
           src="/red-string-mobile.svg"
@@ -167,6 +170,7 @@ export default function Page() {
           width={250}
           height={0}
           className="md:hidden absolute -z-10"
+          loading="eager"
         />
         <div className="w-full grid grid-cols-2 justify-items-center mt-32">
           {members?.map((member) =>
