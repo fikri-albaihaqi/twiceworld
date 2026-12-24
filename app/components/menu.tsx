@@ -55,9 +55,9 @@ export default function Menu() {
       </div>
 
       <div
-        className={`fixed overflow-hidden items-center z-30 h-screen right-0 
-          bg-[radial-gradient(ellipse_at_right,var(--tw-gradient-stops))] bg-white ${
-            show ? styles.show : styles.hide
+        className={`flex fixed overflow-hidden items-center z-30 h-screen right-0 
+          bg-[radial-gradient(ellipse_at_right,var(--tw-gradient-stops))] bg-white transition-all ease-in-out duration-300 ${
+            show ? 'w-screen md:w-[50vw] lg:w-[40vw]' : 'w-0'
           }`}
       >
         <Image
