@@ -12,7 +12,7 @@ import { useEffect, useState } from "react"
 
 const Page = () => {
   const [page, setPage] = useState<number>(1)
-  const pageSize = 8;
+  const pageSize = 12;
 
   const [discography, setDiscography] = useState<DiscographyType[]>([])
   const { getAllDocuments } = useGetAllDocuments()
@@ -51,7 +51,7 @@ const Page = () => {
             <FontAwesomeIcon icon={faPlus} size="1x" style={{ color: "#ffff" }} className="ml-2" />
           </button>
         </Link>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">  
           {discography.map((item: DiscographyType) => <Discography album={item} admin={true} key={item.id} />)}
         </div>
         <div className="flex justify-center mt-8">
@@ -60,7 +60,7 @@ const Page = () => {
           }
 
           {
-            discography.length < 8 ? '' : <button onClick={() => nextPage({ item: discography[discography.length - 1] })} className="mx-2">Next</button>
+            discography.length < 12 ? '' : <button onClick={() => nextPage({ item: discography[discography.length - 1] })} className="mx-2">Next</button>
           }
         </div>
       </div>
