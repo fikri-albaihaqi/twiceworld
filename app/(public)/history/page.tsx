@@ -65,7 +65,7 @@ export default function Page() {
           freeMode={true}
           navigation={true}
           modules={[FreeMode, Navigation]}
-          className="mySwiper h-[420px]"
+          className="mySwiper h-105"
           style={styles}
         >
           <SwiperSlide className="flex flex-col justify-between bg-white mx-px">
