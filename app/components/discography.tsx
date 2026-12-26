@@ -1,8 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-import { DiscographyType } from "../lib/types/firebase";
+import Image from 'next/image'
+import Link from 'next/link'
+import { DiscographyType } from '../lib/types/firebase'
 
-const Discography = ({ album, admin }: { album: DiscographyType; admin: boolean }) => {
+const Discography = ({
+  album,
+  admin,
+}: {
+  album: DiscographyType
+  admin: boolean
+}) => {
   return (
     <Link
       href={
@@ -24,7 +30,7 @@ const Discography = ({ album, admin }: { album: DiscographyType; admin: boolean 
             className="text-gray-950 text-base font-bold opacity-0 group-hover:opacity-100 transition-all duration-500 
                   ease-in-out"
           >
-            {album.releaseDate}
+            {album.releaseDate.toString()}
           </p>
         </div>
         <div
@@ -39,7 +45,7 @@ const Discography = ({ album, admin }: { album: DiscographyType; admin: boolean 
         className="group-hover:blur-xs transition-all duration-250 ease-in-out"
       />
     </Link>
-  );
-};
+  )
+}
 
-export default Discography;
+export default Discography
