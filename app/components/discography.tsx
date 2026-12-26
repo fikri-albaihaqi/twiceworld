@@ -16,7 +16,7 @@ const Discography = ({
           ? `/admin/discography/detail/${album.id}`
           : `/discography/${album.id}`
       }
-      className="relative w-[150px] h-[150px] md:w-[200px] md:h-[200px] lg:w-[240px] lg:h-[240px] xl:w-[300px] xl:h-[300px] 2xl:w-[460px] 2xl:h-[460px] my-4 mx-2 group"
+      className="relative w-37.5 h-37.5 md:w-50 md:h-50 lg:w-60 lg:h-60 xl:w-75 xl:h-75 2xl:w-115 2xl:h-115 my-4 mx-2 group"
     >
       <div className="w-full h-full flex flex-col justify-center items-center bg-transparent">
         <div className="absolute z-10 text-center">
