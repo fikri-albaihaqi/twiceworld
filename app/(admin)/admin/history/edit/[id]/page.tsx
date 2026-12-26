@@ -1,61 +1,70 @@
 'use client'
 
+import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useGetDocument } from '@/app/lib/utils/useGetDocument'
 import { useUpdateDocument } from '@/app/lib/utils/useUpdateDocument'
-import { DocumentData } from '@firebase/firestore'
 import {
   DatePicker,
-  DatePickerProps,
   Form,
   Input,
   Upload,
   UploadFile,
   UploadProps,
+  message,
 } from 'antd'
-import { getStorage, ref, uploadBytes } from 'firebase/storage'
 import { PlusOutlined } from '@ant-design/icons'
 import { HistoryType } from '@/app/lib/types/firebase'
 import dayjs from 'dayjs'
 
-const Page = ({ params }: { params: { id: string } }) => {
-  const router = useRouter()
-  const [form] = Form.useForm()
-  const [date, setDate] = useState<string | string[]>('')
-  const [fileList, setFileList] = useState<UploadFile[]>([])
-  const [imageFile, setImageFile] = useState<File | null>()
-  const storage = getStorage()
+type PageProps = {
+  params: Promise<{ id: string }>
+}
 
+const Page = ({ params }: PageProps) => {
+  const { id } = React.use(params)
+  const router = useRouter()
   const { getDocument } = useGetDocument()
+  const updateDocument = useUpdateDocument()
+
+  const [form] = Form.useForm<HistoryType>()
+  const [fileList, setFileList] = useState<UploadFile[]>([])
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [existingImage, setExistingImage] = useState<string>('')
+  const [existingAssetId, setExistingAssetId] = useState<string | undefined>()
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
-    getDocument('histories', params.id).then((data) => {
+    getDocument('histories', id).then((data) => {
+      if (!data) return
+
       form.setFieldsValue({
         ...data,
-        date: dayjs(data?.date),
+        date: data.date ? dayjs(data.date) : undefined,
       })
-      setDate(data?.date)
-      setFileList([
-        {
-          uid: '1',
-          name: data?.image,
-          status: 'done',
-          url: data?.image,
-        },
-      ])
+
+      if (data.image) {
+        setExistingImage(data.image)
+        setExistingAssetId(data.imageAssetId)
+        setFileList([
+          {
+            uid: '1',
+            name: data.image,
+            status: 'done',
+            url: data.image,
+          },
+        ])
+      }
     })
-  }, [])
+  }, [id])
 
   const propsImage: UploadProps = {
     onRemove: () => {
-      if (imageFile) {
-        setImageFile(null)
-      }
+      setImageFile(null)
     },
     beforeUpload: (file) => {
       setImageFile(file)
-
       return false
     },
     accept: 'image/*',
@@ -72,37 +81,56 @@ const Page = ({ params }: { params: { id: string } }) => {
     </button>
   )
 
-  const updateDocument = useUpdateDocument()
+  const onFinish = async (values: HistoryType) => {
+    setIsSubmitting(true)
 
-  const onFinish = () => {
     try {
-      if (imageFile) {
-        const storageRef = ref(storage, 'history/' + imageFile.name)
-        uploadBytes(storageRef, imageFile).then((snapshot) => {
-          updateDocument('histories', params.id, {
-            ...form.getFieldsValue(),
-            image:
-              'https://firebasestorage.googleapis.com/v0/b/' +
-              snapshot.metadata.bucket +
-              '/o/history%2F' +
-              snapshot.metadata.name +
-              '?alt=media',
-            date: date,
-          }).then(() => router.push('/admin/history'))
-        })
-      } else {
-        updateDocument('histories', params.id, {
-          ...form.getFieldsValue(),
-          date: date,
-        }).then(() => router.push('/admin/history'))
-      }
-    } catch (error: any) {
-      alert('Add History Failed ' + error.message)
-    }
-  }
+      let imageUrl = existingImage
+      let imageAssetId = existingAssetId
 
-  const onChange: DatePickerProps['onChange'] = (_date, dateString) => {
-    setDate(dateString)
+      if (imageFile) {
+        const formData = new FormData()
+        formData.append('file', imageFile)
+
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        })
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}))
+          throw new Error(errData.error || 'Image upload failed')
+        }
+
+        const data = await res.json()
+        imageUrl = data.url
+        imageAssetId = data.id
+      }
+
+      const date =
+        values.date && typeof values.date !== 'string'
+          ? (values.date as any).format('YYYY-MM-DD')
+          : values.date
+
+      const payload: Record<string, any> = {
+        ...values,
+        image: imageUrl,
+        date,
+      }
+
+      if (imageAssetId) {
+        payload.imageAssetId = imageAssetId
+      }
+
+      await updateDocument('histories', id, payload)
+
+      message.success('History updated successfully!')
+      router.push('/admin/history')
+    } catch (error: any) {
+      message.error('Edit History Failed: ' + error.message)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -153,7 +181,7 @@ const Page = ({ params }: { params: { id: string } }) => {
               ]}
               className="w-1/2 mr-2"
             >
-              <DatePicker onChange={onChange} />
+              <DatePicker className="w-full h-12 rounded-lg" />
             </Form.Item>
           </div>
 
@@ -176,10 +204,11 @@ const Page = ({ params }: { params: { id: string } }) => {
 
           <Form.Item>
             <button
-              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg"
+              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg disabled:opacity-50"
               type="submit"
+              disabled={isSubmitting}
             >
-              Edit History
+              {isSubmitting ? 'Saving...' : 'Edit History'}
             </button>
           </Form.Item>
         </Form>

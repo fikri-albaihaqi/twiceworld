@@ -5,34 +5,31 @@ import { useAddDocument } from '@/app/lib/utils/useAddDocument'
 import { useRouter } from 'next/navigation'
 import {
   DatePicker,
-  DatePickerProps,
   Form,
   Input,
   Upload,
   UploadFile,
   UploadProps,
+  message,
 } from 'antd'
 import { HistoryType } from '@/app/lib/types/firebase'
-import { getStorage, ref, uploadBytes } from 'firebase/storage'
 import { PlusOutlined } from '@ant-design/icons'
 
 const Page = () => {
   const router = useRouter()
-  const [form] = Form.useForm()
-  const [date, setDate] = useState<string | string[]>('')
+  const [form] = Form.useForm<HistoryType>()
   const [fileList, setFileList] = useState<UploadFile[]>([])
-  const [imageFile, setImageFile] = useState<File | null>()
-  const storage = getStorage()
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const addDocument = useAddDocument()
 
   const propsImage: UploadProps = {
     onRemove: () => {
-      if (imageFile) {
-        setImageFile(null)
-      }
+      setImageFile(null)
     },
     beforeUpload: (file) => {
       setImageFile(file)
-
       return false
     },
     accept: 'image/*',
@@ -49,32 +46,49 @@ const Page = () => {
     </button>
   )
 
-  const addDocument = useAddDocument()
-
-  const onFinish = () => {
-    try {
-      if (imageFile) {
-        const storageRef = ref(storage, 'history/' + imageFile.name)
-        uploadBytes(storageRef, imageFile).then((snapshot) => {
-          addDocument('histories', {
-            ...form.getFieldsValue(),
-            image:
-              'https://firebasestorage.googleapis.com/v0/b/' +
-              snapshot.metadata.bucket +
-              '/o/history%2F' +
-              snapshot.metadata.name +
-              '?alt=media',
-            date: date,
-          }).then(() => router.push('/admin/history'))
-        })
-      }
-    } catch (error: any) {
-      alert('Add History Failed ' + error.message)
+  const onFinish = async (values: HistoryType) => {
+    if (!imageFile) {
+      message.warning('Please upload a history image!')
+      return
     }
-  }
 
-  const onChange: DatePickerProps['onChange'] = (_date, dateString) => {
-    setDate(dateString)
+    setIsSubmitting(true)
+
+    try {
+      const formData = new FormData()
+      formData.append('file', imageFile)
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      })
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || 'Image upload failed')
+      }
+
+      const { url, id } = await res.json()
+
+      const date =
+        values.date && typeof values.date !== 'string'
+          ? (values.date as any).format('YYYY-MM-DD')
+          : values.date
+
+      await addDocument('histories', {
+        ...values,
+        image: url,
+        imageAssetId: id,
+        date,
+      })
+
+      message.success('History added successfully!')
+      router.push('/admin/history')
+    } catch (error: any) {
+      message.error('Add History Failed: ' + error.message)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -102,6 +116,9 @@ const Page = () => {
             <Form.Item<HistoryType>
               name="image"
               label="History Image"
+              rules={[
+                { required: true, message: 'Please upload the history image!' },
+              ]}
               className="w-1/2"
             >
               <Upload
@@ -125,7 +142,7 @@ const Page = () => {
               ]}
               className="w-1/2 mr-2"
             >
-              <DatePicker onChange={onChange} />
+              <DatePicker className="w-full h-12 rounded-lg" />
             </Form.Item>
           </div>
 
@@ -148,10 +165,11 @@ const Page = () => {
 
           <Form.Item>
             <button
-              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg"
+              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg disabled:opacity-50"
               type="submit"
+              disabled={isSubmitting}
             >
-              Add History
+              {isSubmitting ? 'Uploading...' : 'Add History'}
             </button>
           </Form.Item>
         </Form>

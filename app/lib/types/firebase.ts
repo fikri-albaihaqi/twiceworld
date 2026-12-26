@@ -1,4 +1,4 @@
-import { Dayjs } from "dayjs"
+import { Dayjs } from 'dayjs'
 
 export type DiscographyType = {
   alternateName: string
@@ -38,7 +38,7 @@ export type SortedTracksType = {
 }
 
 export type HistoryType = {
-  date: string
+  date: string | Dayjs
   description: string
   id: string
   image: string
