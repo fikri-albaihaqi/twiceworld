@@ -42,12 +42,14 @@ const Page = ({ params }: PageProps) => {
     <main>
       <div className="w-screen h-max flex flex-col xl:flex-row">
         <div className="sticky top-0 w-screen xl:w-1/2 h-[40vh] xl:h-screen">
-          <Image
-            src={discography?.image}
-            alt="Album"
-            fill={true}
-            className="object-cover"
-          />
+          {discography?.image && (
+            <Image
+              src={discography.image}
+              alt="Album"
+              fill={true}
+              className="object-cover"
+            />
+          )}
         </div>
         <div className="w-screen xl:w-1/2 flex flex-col justify-center mt-32">
           <div className="mx-16">

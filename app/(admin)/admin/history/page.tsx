@@ -73,7 +73,7 @@ const Page = () => {
               {histories?.map((history: HistoryType) =>
                 <tr key={history.title}>
                   <td>{history.title}</td>
-                  <td>{history.date}</td>
+                  <td>{history.date.toString()}</td>
                   <td className="truncate">
                     {history.description}
                   </td>

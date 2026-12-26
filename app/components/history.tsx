@@ -18,7 +18,7 @@ export default function History({
           {history.title}
         </h1>
         <h2 className={`font-bold ${poppins.className}`}>
-          {history.date?.slice(0, 4)}
+          {history.date?.toString().slice(0, 4)}
         </h2>
         <p className="mt-6">{history.description}</p>
       </div>
@@ -48,7 +48,7 @@ export default function History({
           {history.title}
         </h1>
         <h2 className={`font-bold ${poppins.className}`}>
-          {history.date?.slice(0, 4)}
+          {history.date?.toString().slice(0, 4)}
         </h2>
         <p className="mt-6">{history.description}</p>
       </div>

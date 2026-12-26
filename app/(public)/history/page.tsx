@@ -29,20 +29,7 @@ export default function Page() {
 
   return (
     <main className="flex flex-col overflow-hidden">
-      <header className="relative -z-10 h-[560px] md:h-[440px] lg:h-[640px] xl:h-[900px] 2xl:h-[1280px]">
-        <Image
-          src="/history-header.webp"
-          alt="Twice Ready To Be Concert in Las Vegas"
-          fill={true}
-          className="hidden md:block object-contain object-top"
-        />
-        <Image
-          src="/history-header-mobile.png"
-          alt="Twice Ready To Be Concert in Las Vegas"
-          fill={true}
-          className="md:hidden object-contain object-top"
-        />
-      </header>
+      <header className="min-h-[60vh] xl:min-h-[105vh] bg-no-repeat bg-cover bg-center bg-[url(/history-header-mobile.png)] md:bg-[url(/history-header.webp)]"></header>
 
       <section className="mx-0 md:mx-8 lg:mx-16">
         {histories?.map((history: HistoryType, index: number) => (
@@ -78,7 +65,7 @@ export default function Page() {
           freeMode={true}
           navigation={true}
           modules={[FreeMode, Navigation]}
-          className="mySwiper h-[420px]"
+          className="mySwiper h-105"
           style={styles}
         >
           <SwiperSlide className="flex flex-col justify-between bg-white mx-px">
