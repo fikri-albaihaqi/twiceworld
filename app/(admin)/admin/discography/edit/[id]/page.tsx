@@ -1,44 +1,49 @@
 'use client'
 
+import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useUpdateDocument } from '@/app/lib/utils/useUpdateDocument'
 import { useGetDocument } from '@/app/lib/utils/useGetDocument'
 import {
   DatePicker,
-  DatePickerProps,
   Form,
   Input,
   Select,
   Upload,
   UploadFile,
   UploadProps,
+  message,
 } from 'antd'
-import { getStorage, ref, uploadBytes } from 'firebase/storage'
 import { DiscographyType } from '@/app/lib/types/firebase'
 import { PlusOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
 
 const { Option } = Select
 
-const Page = ({ params }: { params: { id: string } }) => {
+type PageProps = {
+  params: Promise<{ id: string }>
+}
+
+const Page = ({ params }: PageProps) => {
+  const { id } = React.use(params)
   const router = useRouter()
   const { getDocument } = useGetDocument()
-  const [form] = Form.useForm()
-  const [releaseDate, setReleaseDate] = useState<string | string[]>('')
+  const updateDocument = useUpdateDocument()
+
+  const [form] = Form.useForm<DiscographyType>()
   const [fileList, setFileList] = useState<UploadFile[]>([])
-  const [imageFile, setImageFile] = useState<File | null>()
-  const storage = getStorage()
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [existingImage, setExistingImage] = useState<string>('')
+  const [existingAssetId, setExistingAssetId] = useState<string | undefined>()
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const propsImage: UploadProps = {
     onRemove: () => {
-      if (imageFile) {
-        setImageFile(null)
-      }
+      setImageFile(null)
     },
     beforeUpload: (file) => {
       setImageFile(file)
-
       return false
     },
     accept: 'image/*',
@@ -46,19 +51,28 @@ const Page = ({ params }: { params: { id: string } }) => {
   }
 
   useEffect(() => {
-    getDocument('discography', params.id).then((data) => {
-      form.setFieldsValue({ ...data, releaseDate: dayjs(data?.releaseDate) })
-      setReleaseDate(data?.releaseDate)
-      setFileList([
-        {
-          uid: '1',
-          name: data?.image,
-          status: 'done',
-          url: data?.image,
-        },
-      ])
+    getDocument('discography', id).then((data) => {
+      if (!data) return
+
+      form.setFieldsValue({
+        ...data,
+        releaseDate: data.releaseDate ? dayjs(data.releaseDate) : undefined,
+      })
+
+      if (data.image) {
+        setExistingImage(data.image)
+        setExistingAssetId(data.imageAssetId)
+        setFileList([
+          {
+            uid: '1',
+            name: data.image,
+            status: 'done',
+            url: data.image,
+          },
+        ])
+      }
     })
-  }, [])
+  }, [id])
 
   const handleChange: UploadProps['onChange'] = ({ fileList: newFileList }) =>
     setFileList(newFileList)
@@ -70,36 +84,58 @@ const Page = ({ params }: { params: { id: string } }) => {
     </button>
   )
 
-  const onChange: DatePickerProps['onChange'] = (_date, dateString) => {
-    setReleaseDate(dateString)
-  }
+  const onFinish = async (values: DiscographyType) => {
+    setIsSubmitting(true)
 
-  const updateDocument = useUpdateDocument()
-
-  const onFinish = () => {
     try {
+      let imageUrl = existingImage
+      let imageAssetId = existingAssetId
+
+      // 1. Only upload to Sanity if the user picked a new image file
       if (imageFile) {
-        const storageRef = ref(storage, 'album/' + imageFile.name)
-        uploadBytes(storageRef, imageFile).then((snapshot) => {
-          updateDocument('discography', params.id, {
-            ...form.getFieldsValue(),
-            image:
-              'https://firebasestorage.googleapis.com/v0/b/' +
-              snapshot.metadata.bucket +
-              '/o/album%2F' +
-              snapshot.metadata.name +
-              '?alt=media',
-            releaseDate: releaseDate,
-          }).then(() => router.push('/admin'))
+        const formData = new FormData()
+        formData.append('file', imageFile)
+
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
         })
-      } else {
-        updateDocument('discography', params.id, {
-          ...form.getFieldsValue(),
-          releaseDate: releaseDate,
-        }).then(() => router.push('/admin'))
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}))
+          throw new Error(errData.error || 'Image upload failed')
+        }
+
+        const data = await res.json()
+        imageUrl = data.url
+        imageAssetId = data.id
       }
+
+      // 2. Format DatePicker's Dayjs object straight from `values`
+      const releaseDate =
+        values.releaseDate && typeof values.releaseDate !== 'string'
+          ? (values.releaseDate as any).format('YYYY-MM-DD')
+          : values.releaseDate
+
+      // 3. Build payload and update Firestore
+      const payload: Record<string, any> = {
+        ...values,
+        image: imageUrl,
+        releaseDate,
+      }
+
+      if (imageAssetId) {
+        payload.imageAssetId = imageAssetId
+      }
+
+      await updateDocument('discography', id, payload)
+
+      message.success('Album updated successfully!')
+      router.push('/admin')
     } catch (error: any) {
-      alert('Edit Album Failed ' + error.message)
+      message.error('Edit Album Failed: ' + error.message)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -189,7 +225,7 @@ const Page = ({ params }: { params: { id: string } }) => {
               ]}
               className="w-1/2 mr-2"
             >
-              <DatePicker onChange={onChange} />
+              <DatePicker className="w-full h-12 rounded-lg" />
             </Form.Item>
           </div>
 
@@ -281,12 +317,14 @@ const Page = ({ params }: { params: { id: string } }) => {
               rows={8}
             />
           </Form.Item>
+
           <Form.Item>
             <button
-              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg"
+              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg disabled:opacity-50"
               type="submit"
+              disabled={isSubmitting}
             >
-              Edit Album
+              {isSubmitting ? 'Saving...' : 'Edit Album'}
             </button>
           </Form.Item>
         </Form>

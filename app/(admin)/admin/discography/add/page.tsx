@@ -5,37 +5,34 @@ import { useAddDocument } from '@/app/lib/utils/useAddDocument'
 import { useRouter } from 'next/navigation'
 import {
   DatePicker,
-  DatePickerProps,
   Form,
   Input,
   Select,
   Upload,
   UploadFile,
   UploadProps,
+  message,
 } from 'antd'
 import { DiscographyType } from '@/app/lib/types/firebase'
 import { PlusOutlined } from '@ant-design/icons'
-import { getStorage, ref, uploadBytes } from 'firebase/storage'
 
 const { Option } = Select
 
 const Page = () => {
   const router = useRouter()
-  const [form] = Form.useForm()
-  const [releaseDate, setReleaseDate] = useState<string | string[]>('')
+  const [form] = Form.useForm<DiscographyType>()
   const [fileList, setFileList] = useState<UploadFile[]>([])
-  const [imageFile, setImageFile] = useState<File | null>()
-  const storage = getStorage()
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const addDocument = useAddDocument()
 
   const propsImage: UploadProps = {
     onRemove: () => {
-      if (imageFile) {
-        setImageFile(null)
-      }
+      setImageFile(null)
     },
     beforeUpload: (file) => {
       setImageFile(file)
-
       return false
     },
     accept: 'image/*',
@@ -52,32 +49,49 @@ const Page = () => {
     </button>
   )
 
-  const addDocument = useAddDocument()
-
-  const onFinish = () => {
-    try {
-      if (imageFile) {
-        const storageRef = ref(storage, 'album/' + imageFile.name)
-        uploadBytes(storageRef, imageFile).then((snapshot) => {
-          addDocument('discography', {
-            ...form.getFieldsValue(),
-            image:
-              'https://firebasestorage.googleapis.com/v0/b/' +
-              snapshot.metadata.bucket +
-              '/o/album%2F' +
-              snapshot.metadata.name +
-              '?alt=media',
-            releaseDate: releaseDate,
-          }).then(() => router.push('/admin'))
-        })
-      }
-    } catch (error: any) {
-      alert('Add Album Failed ' + error.message)
+  const onFinish = async (values: DiscographyType) => {
+    if (!imageFile) {
+      message.warning('Please upload an album cover image!')
+      return
     }
-  }
 
-  const onChange: DatePickerProps['onChange'] = (_date, dateString) => {
-    setReleaseDate(dateString)
+    setIsSubmitting(true)
+
+    try {
+      const formData = new FormData()
+      formData.append('file', imageFile)
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      })
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || 'Image upload failed')
+      }
+
+      const { url, id } = await res.json()
+
+      const releaseDate =
+        values.releaseDate && typeof values.releaseDate !== 'string'
+          ? (values.releaseDate as any).format('YYYY-MM-DD')
+          : values.releaseDate
+
+      await addDocument('discography', {
+        ...values,
+        image: url,
+        imageAssetId: id,
+        releaseDate,
+      })
+
+      message.success('Album added successfully!')
+      router.push('/admin')
+    } catch (error: any) {
+      message.error('Add Album Failed: ' + error.message)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -143,6 +157,9 @@ const Page = () => {
             <Form.Item<DiscographyType>
               name="image"
               label="Album Cover"
+              rules={[
+                { required: true, message: 'Please upload the album cover!' },
+              ]}
               className="w-1/2"
             >
               <Upload
@@ -166,7 +183,7 @@ const Page = () => {
               ]}
               className="w-1/2 mr-2"
             >
-              <DatePicker onChange={onChange} />
+              <DatePicker className="w-full h-12 rounded-lg" />
             </Form.Item>
           </div>
 
@@ -258,12 +275,14 @@ const Page = () => {
               rows={8}
             />
           </Form.Item>
+
           <Form.Item>
             <button
-              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg"
+              className="w-full px-4 py-2 rounded-md bg-primary-pink text-white text-lg disabled:opacity-50"
               type="submit"
+              disabled={isSubmitting}
             >
-              Add Album
+              {isSubmitting ? 'Uploading...' : 'Add Album'}
             </button>
           </Form.Item>
         </Form>
